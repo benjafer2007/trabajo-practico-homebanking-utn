@@ -97,10 +97,10 @@ void compra(){
     
     //pasando datos al metodo
     
-    if(metodo == 'D'){
+    if(metodo == 'D'||metodo=='d'){
         guardando_datos_TD();
         
-    }else if(metodo == 'C'){
+    }else if(metodo == 'C'||metodo=='c'){
         guardando_datos_CD();
     }
     
@@ -146,13 +146,13 @@ void guardando_datos_TD(){
     
     //guardando en debito
     
-    ofstream archivoTD ("Tarjeta_debito.txt",ios::app);
+    ofstream archivoTD (tarjetasDeDebito[persona],ios::app);
     
     if(archivoTD.fail()){
         cout << "No se pudo abrir el documento";
         return;
     }
-    if(!archivoVacio("Tarjeta_debito.txt")){
+    if(!archivoVacio(tarjetasDeDebito[persona])){
         archivoTD << endl;
     }
     archivoTD << setw(2) << setfill('0') << movimientoTD.fecha.dia << '-'
@@ -173,14 +173,14 @@ void guardando_datos_CD(){
     movimientoCD.importe = movimientoCA.importe;
     
     //guardando en credito
-    ofstream archivoCD ("Tarjeta_credito.txt",ios::app);
+    ofstream archivoCD (tarjetasDeCredito[persona],ios::app);
     
     if(archivoCD.fail()){
         cout << "No se pudo abrir el documento";
         return;
     }
     
-    if(!archivoVacio("Tarjeta_credito.txt")){
+    if(!archivoVacio(tarjetasDeCredito[persona])){
         archivoCD << endl;
     }   
     archivoCD << setw(2) << setfill('0') << movimientoCD.fecha.dia << '-'

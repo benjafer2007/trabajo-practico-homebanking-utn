@@ -2,10 +2,13 @@
 #include "Screen.h"
 #include "id.h"
 #include "deposito.h"
+#include "tarjetas.h"
+#include "token.h"
 using namespace deposito;
 using namespace Screen;
 using namespace id;
-
+using namespace tarjetas;
+using namespace token;
 namespace funciones{
 void limpiar();
 int movimiento();
@@ -63,9 +66,6 @@ void movimientoTarjetaDeDebito();
         
         return opcion;
     }
-        void token(){
-        }
-        
         void simulacionPlazoFijo(){
             Screen::_gotoxy(10,5);
             int tiempo;
@@ -127,7 +127,7 @@ void movimientoTarjetaDeDebito();
         
         switch (movimiento()){
             case 'A':limpiar();
-            token();
+            token::token();
             break;
             case 'B':limpiar();
             simulacionPlazoFijo();
@@ -139,13 +139,13 @@ void movimientoTarjetaDeDebito();
             cbu();
             break;
             case 'E':limpiar();
-            movimientoCajaDeAhorro();
+            tarjetas::mostrar_ca;
             break;
             case 'F':limpiar();
-            movimientoTarjetaDeDebito();
+            tarjetas::mostrar_tc;
             break;
             case 'G':limpiar();
-            movimientoTarjetaDeCredito();
+            tarjetas::mostrar_td;
             break;
             case 'H':limpiar();
             deposito::deposito();
