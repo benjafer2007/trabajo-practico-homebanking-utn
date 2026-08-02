@@ -4,6 +4,8 @@
 #include <windows.h>
 #include <ctime>
 #include "id.h"
+#include "screen.h"
+using namespace Screen;
 using namespace id;
 using namespace std;
 
@@ -25,9 +27,6 @@ namespace tarjetas{
 Fecha obtenerfecha();
 
 //codigo para color
-void textColor(int color) {
-    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
-}
 
 
 void mostrar_ca(){
@@ -42,15 +41,16 @@ void mostrar_ca(){
     
     //poniendo el titulo
     //primero la fecha
-    textColor(6);
+    _textcolor(6);
+    _gotoxy(10,5);
     cout << "Dia: " << actual.dia << " Mes: " << actual.mes << " A" << enie << "o: " << actual.anio << "\n\n";
-    textColor(7);
+    _textcolor(7);
     cout << setw(17) << "" << "Movimientos caja de Ahorros";
     
     
-    textColor(10);
+    _textcolor(10);
     cout << "   Banco Doppel" << endl;
-    textColor(7);
+    _textcolor(7);
     cout << setfill('-') << setw(77) << "" << setfill(' ') << endl;
     cout    << right << setw(10) << "Fecha"
     << " T "
@@ -68,7 +68,6 @@ void mostrar_ca(){
     
     if(archivo.fail()){
         cout << "no se pudo abrir el archivo" << endl;
-        exit(1); //Procura quitar los exit, son solo provisionales
     }
     
     
@@ -80,6 +79,7 @@ void mostrar_ca(){
     cout << setfill('-') << setw(77) << "" << setfill(' ') << endl;
     
     archivo.close();
+    Sleep(3000);
     
     
 }
@@ -91,15 +91,16 @@ void mostrar_tc(){
     
     Fecha actual = obtenerfecha();
     
-    textColor(6);
+    _textcolor(6);
+    _gotoxy(10,5);
     cout << "Dia: " << actual.dia << " Mes: " << actual.mes << " A" << enie << "o: " << actual.anio << "\n\n";
-    textColor(7);
+    _textcolor(7);
     
     cout << setw(7) << "" << "Movimientos Tarjeta de Credito";
     
-    textColor(10);
+    _textcolor(10);
     cout << "   Banco Doppel" << endl;
-    textColor(7);
+    _textcolor(7);
     
     cout << setfill('-') << setw(57) << "" << setfill(' ') << endl;
     cout << right << setw(10) << "Fecha"
@@ -113,7 +114,6 @@ void mostrar_tc(){
     archivo.open(tarjetasDeCredito[persona],ios::in);
     if(archivo.fail()){
         cout << "no se pudo abrir el archivo" << endl;
-        exit(1); //luego lo cambias
     }
     
     while(getline(archivo,texto)){
@@ -127,7 +127,7 @@ void mostrar_tc(){
         cout << setfill('-') << setw(57) << "" << setfill(' ') << endl;
         archivo.close();
         
-        
+    Sleep(3000);
         
     }
     void mostrar_td(){
@@ -139,15 +139,16 @@ void mostrar_tc(){
     
     Fecha actual = obtenerfecha();
     
-    textColor(6);
+    _textcolor(6);
+    _gotoxy(10,5);
     cout << "Dia: " << actual.dia << " Mes: " << actual.mes << " A" << enie << "o: " << actual.anio << "\n\n";
-    textColor(7);
+    _textcolor(7);
     
     cout << setw(3) << "" << "Movimientos Tarjeta de Debito";
     
-    textColor(10);
+    _textcolor(10);
     cout << "   Banco Doppel" << endl;
-    textColor(7);
+    _textcolor(7);
     
     cout << setfill('-') << setw(max) << "" << setfill(' ') << endl;
     cout << right << setw(10) << "Fecha"
@@ -160,7 +161,6 @@ void mostrar_tc(){
     archivo.open(tarjetasDeDebito[persona],ios::in);
     if(archivo.fail()){
         cout << "no se pudo abrir el archivo" << endl;
-        exit(1); //luego lo cambias
     }
     
     while(getline(archivo,texto)){
@@ -174,7 +174,7 @@ void mostrar_tc(){
     cout << setfill('-') << setw(max) << "" << setfill(' ') << endl;
     archivo.close();
     
-    
+    Sleep(3000);
     
 }
 Fecha obtenerfecha(){
