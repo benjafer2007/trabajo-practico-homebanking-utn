@@ -22,15 +22,15 @@ namespace token{
                 for (int j = 0; j < i; j++) cout << "\xDB\xDB";
                 for (int j = i; j < 5; j++) cout << "  ";
                 cout << "]";
-                Espera(1000);
+                Sleep(1000);
             }
             cout << " Listo!\n";
             cout << "Su token es " << (100000 + rand() % 900000) << "\n\n";
-            Espera(3000); // MERGE: baje de 5000 a 3000 ms para no hacer tan lenta la demo
+            Sleep(3000); // MERGE: baje de 5000 a 3000 ms para no hacer tan lenta la demo
         }
         
         cout << "Volviendo al menu principal...";
-        Espera(2000);
+        Sleep(2000);
         // MERGE: el Void_Token.cpp original terminaba con system("cls") y el
         // programa quedaba "colgado". Ahora vuelve al menu principal.
     }

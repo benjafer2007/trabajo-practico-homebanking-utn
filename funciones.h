@@ -12,7 +12,6 @@ using namespace token;
 namespace funciones{
 void limpiar();
 int movimiento();
-void token();
 void simulacionPlazoFijo();
 void cbu(); 
 void datosPersonales();

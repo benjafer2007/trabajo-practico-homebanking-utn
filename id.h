@@ -1,6 +1,4 @@
 #pragma once
-#include <fstream>
-#include <string.h>
 namespace id{
     int persona;
 

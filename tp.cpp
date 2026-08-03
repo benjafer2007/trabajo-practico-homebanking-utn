@@ -1,6 +1,4 @@
 #include <iostream>
-#include "Screen.h"
-#include <fstream>
 #include <string.h>
 #include "funciones.h"
 #include "id.h"
