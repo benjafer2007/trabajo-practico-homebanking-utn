@@ -35,6 +35,8 @@ void login(){
         }
         else{
             cin.ignore();
+            _gotoxy(10,17);
+            cout << "(" << i+1 << "/3) intentos restantes";
             _gotoxy(10,5);
             if(usuarioTF)cout<<"ingrese nombre de usuario: "<<auxUsuario;
                 
