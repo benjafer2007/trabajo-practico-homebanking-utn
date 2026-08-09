@@ -1,14 +1,14 @@
 #pragma once
 #include "Screen.h"
 #include "id.h"
-#include "deposito.h"
 #include "tarjetas.h"
 #include "token.h"
-using namespace deposito;
+#include "compra.h"
 using namespace Screen;
 using namespace id;
 using namespace tarjetas;
 using namespace token;
+using namespace compra;
 namespace funciones{
 void limpiar();
 int movimiento();
@@ -31,7 +31,6 @@ void movimientoTarjetaDeDebito();
     }
     int movimiento(){
         Screen::_gotoxy(0,0);
-        
         
         char menu[][25] = {
             "A)token",
@@ -61,6 +60,7 @@ void movimientoTarjetaDeDebito();
         cout << menu[0];
         Screen::_textcolor(15);
         int opcion = Screen::MenuNavegar(menu, 5, 5 + cantOpciones - 1, 10)+65;
+        Sleep(100);
         Screen::_gotoxy(10, 20);
         
         return opcion;
@@ -111,19 +111,10 @@ void movimientoTarjetaDeDebito();
             Espera(3000);
         }
         
-        void movimientoCajaDeAhorro(){
-            Screen::_gotoxy(10,5);
-        }
-        void movimientoTarjetaDeDebito(){
-            Screen::_gotoxy(10,5);
-        }
-        void movimientoTarjetaDeCredito(){
-            Screen::_gotoxy(10,5);
-        }
     void menuPrincipal(){
         bool bandera = true;
     while (bandera){
-        
+        Sleep(100);
         switch (movimiento()){
             case 'A':limpiar();
             token::token();
@@ -147,10 +138,10 @@ void movimientoTarjetaDeDebito();
             tarjetas::mostrar_tc();
             break;
             case 'H':limpiar();
-            deposito::deposito();
+            compra::deposito();
             break;
             case 'I':limpiar();
-            deposito::compra();
+            compra::compra();
             break;
             case 'J':bandera=false; 
             break;

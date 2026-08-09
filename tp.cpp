@@ -15,6 +15,7 @@ int main(int argc, char const *argv[]){
 
 
 void login(){
+    SetConsoleOutputCP(CP_UTF8);
     BloquearCambioTamano();
     SetConsoleTitle("doppel");
     int auxDni;
@@ -69,7 +70,8 @@ void login(){
             }
         }
     }
-    cout <<"chau, otra vez";
+    cout <<"chau";
+    Sleep(3000);
 }
 
 

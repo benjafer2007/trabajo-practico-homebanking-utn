@@ -50,8 +50,10 @@ Usuario usuarios[5]={
         "Rivadavia 1000", "456789012345"
     }
 };
+    
+    
 
-    char titulos[5][20]{
+    char cajaAhorro[5][20]{
         "BenjaminCA.txt", "JuanCA.txt", "MariaCA.txt", "LuciaCA.txt", "CarlosCA.txt"
     };
     char tarjetasDeCredito[5][25]{
