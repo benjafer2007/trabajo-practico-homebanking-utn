@@ -10,28 +10,17 @@ using namespace tarjetas;
 using namespace token;
 using namespace compra;
 namespace funciones{
-void limpiar();
 int movimiento();
 void simulacionPlazoFijo();
 void cbu(); 
 void datosPersonales();
-void movimientoCajaDeAhorro();
 void menuPrincipal();
-void movimientoTarjetaDeCredito();
-void movimientoTarjetaDeDebito();
 
-    void limpiar(){
-        Screen::_gotoxy(0, 0);
-        for(int i = 0; i <31; i++){
-            for(int j=0; j<102;j++){
-                cout<<" ";
-            }
-            Screen::_gotoxy(0,i);
-        }
-    }
+   
     int movimiento(){
         Screen::_gotoxy(0,0);
         
+        SetConsoleOutputCP(CP_UTF8);
         char menu[][25] = {
             "A)token",
             "B)simulacion",
@@ -91,7 +80,7 @@ void movimientoTarjetaDeDebito();
             Screen::_gotoxy(10,8);
             cout<<"dni: "<< usuarios[id::persona].dni;
             Screen::_gotoxy(10,9);
-            cout<<"cumpleanos: "<< usuarios[id::persona].cumpleanos;
+            cout<<"cumpleaños: "<< usuarios[id::persona].cumpleanos;
             Screen::_gotoxy(10,10);
             cout<<"email:"<< usuarios[id::persona].Email;
             Screen::_gotoxy(10,11);
@@ -113,8 +102,8 @@ void movimientoTarjetaDeDebito();
         
     void menuPrincipal(){
         bool bandera = true;
+         SetConsoleOutputCP(CP_UTF8);
     while (bandera){
-        Sleep(100);
         switch (movimiento()){
             case 'A':limpiar();
             token::token();

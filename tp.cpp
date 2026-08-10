@@ -2,9 +2,10 @@
 #include <string.h>
 #include "funciones.h"
 #include "id.h"
+#include "Screen.h"
+using namespace Screen;
 using namespace id;
 using namespace std;
-using namespace funciones;
 
 void login();
 
@@ -15,7 +16,7 @@ int main(int argc, char const *argv[]){
 
 
 void login(){
-    SetConsoleOutputCP(CP_UTF8);
+    system("mode con cols=101 lines=31");
     BloquearCambioTamano();
     SetConsoleTitle("doppel");
     int auxDni;

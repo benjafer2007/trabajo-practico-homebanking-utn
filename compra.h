@@ -97,21 +97,21 @@ void deposito(){
     movimientoCA.tipo = 'H';
     CONST int mid_ancho = 40;
     //titulo
-    cout << endl << left << setw(mid_ancho) << "Deposito en efectivo";
-    
+    _gotoxy(10,5);
+    cout << "Deposito en efectivo";
     _textcolor(10);
-    cout << right << setw(mid_ancho) << "Banco Doppel";
+    cout << " Banco Doppel";
     _textcolor(7);
-    cout << "\n\n\n\n";
     //fecha
     movimientoCA.fecha = fecha_ingreso();
     cin.ignore(100,'\n');
     //detalle
+    _gotoxy(10,9);
     cout << "Ingrese el detalle: ";
     cin.getline(movimientoCA.detalle,25);
     //deposito
+    _gotoxy(10,10);
     cout << "Ingrese la cantidad: " ; cin >> movimientoCA.importe;
-    cout << "\n\n\n\n\n\n\n";
     //poniendo el saldo
     
     //archivo
