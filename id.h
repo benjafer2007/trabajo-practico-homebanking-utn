@@ -1,6 +1,4 @@
 #pragma once
-#include <fstream>
-#include <string.h>
 namespace id{
     int persona;
 
@@ -52,8 +50,16 @@ Usuario usuarios[5]={
         "Rivadavia 1000", "456789012345"
     }
 };
+    
+    
 
-    char titulos[5][20]{
+    char cajaAhorro[5][20]{
         "BenjaminCA.txt", "JuanCA.txt", "MariaCA.txt", "LuciaCA.txt", "CarlosCA.txt"
+    };
+    char tarjetasDeCredito[5][25]{
+        "BenjaminTC.txt","JuanTC.txt", "MariaTC.txt", "LuciaTC.txt", "CarlosTC.txt"
+    };
+    char tarjetasDeDebito[5][25]{
+        "BenjaminTD.txt","JuanTD.txt", "MariaTD.txt", "LuciaTD.txt", "CarlosTD.txt"
     };
 }

@@ -1,36 +1,26 @@
 #pragma once
 #include "Screen.h"
 #include "id.h"
-#include "deposito.h"
-using namespace deposito;
+#include "tarjetas.h"
+#include "token.h"
+#include "compra.h"
 using namespace Screen;
 using namespace id;
-
+using namespace tarjetas;
+using namespace token;
+using namespace compra;
 namespace funciones{
-void limpiar();
 int movimiento();
-void token();
 void simulacionPlazoFijo();
 void cbu(); 
 void datosPersonales();
-void movimientoCajaDeAhorro();
 void menuPrincipal();
-void movimientoTarjetaDeCredito();
-void movimientoTarjetaDeDebito();
 
-    void limpiar(){
-        Screen::_gotoxy(0, 0);
-        for(int i = 0; i <31; i++){
-            for(int j=0; j<102;j++){
-                cout<<" ";
-            }
-            Screen::_gotoxy(0,i);
-        }
-    }
+   
     int movimiento(){
         Screen::_gotoxy(0,0);
         
-        
+        SetConsoleOutputCP(CP_UTF8);
         char menu[][25] = {
             "A)token",
             "B)simulacion",
@@ -59,13 +49,11 @@ void movimientoTarjetaDeDebito();
         cout << menu[0];
         Screen::_textcolor(15);
         int opcion = Screen::MenuNavegar(menu, 5, 5 + cantOpciones - 1, 10)+65;
+        Sleep(100);
         Screen::_gotoxy(10, 20);
         
         return opcion;
     }
-        void token(){
-        }
-        
         void simulacionPlazoFijo(){
             Screen::_gotoxy(10,5);
             int tiempo;
@@ -92,7 +80,7 @@ void movimientoTarjetaDeDebito();
             Screen::_gotoxy(10,8);
             cout<<"dni: "<< usuarios[id::persona].dni;
             Screen::_gotoxy(10,9);
-            cout<<"cumpleanos: "<< usuarios[id::persona].cumpleanos;
+            cout<<"cumpleaños: "<< usuarios[id::persona].cumpleanos;
             Screen::_gotoxy(10,10);
             cout<<"email:"<< usuarios[id::persona].Email;
             Screen::_gotoxy(10,11);
@@ -112,22 +100,13 @@ void movimientoTarjetaDeDebito();
             Espera(3000);
         }
         
-        void movimientoCajaDeAhorro(){
-            Screen::_gotoxy(10,5);
-        }
-        void movimientoTarjetaDeDebito(){
-            Screen::_gotoxy(10,5);
-        }
-        void movimientoTarjetaDeCredito(){
-            Screen::_gotoxy(10,5);
-        }
     void menuPrincipal(){
         bool bandera = true;
+         SetConsoleOutputCP(CP_UTF8);
     while (bandera){
-        
         switch (movimiento()){
             case 'A':limpiar();
-            token();
+            token::token();
             break;
             case 'B':limpiar();
             simulacionPlazoFijo();
@@ -139,19 +118,19 @@ void movimientoTarjetaDeDebito();
             cbu();
             break;
             case 'E':limpiar();
-            movimientoCajaDeAhorro();
+            tarjetas::mostrar_ca();
             break;
             case 'F':limpiar();
-            movimientoTarjetaDeDebito();
+            tarjetas::mostrar_td();
             break;
             case 'G':limpiar();
-            movimientoTarjetaDeCredito();
+            tarjetas::mostrar_tc();
             break;
             case 'H':limpiar();
-            deposito::deposito();
+            compra::deposito();
             break;
             case 'I':limpiar();
-            deposito::compra();
+            compra::compra();
             break;
             case 'J':bandera=false; 
             break;

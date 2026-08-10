@@ -68,6 +68,8 @@ typedef char str25[25];
 
 namespace Screen {
 
+
+
   void setConsoleColor(WORD colText, WORD colBack) {
     SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE),colText + 16*colBack);
   } // setConsoleColor
@@ -341,6 +343,15 @@ void BloquearCambioTamano() {
     return Menu - lIni;
   } // MenuNavegar
 
+  void limpiar(){
+          _gotoxy(0, 0);
+          for(int i = 0; i <31; i++){
+              for(int j=0; j<102;j++){
+                  cout<<" ";
+              }
+            _gotoxy(0,i);
+          }
+  }
 } // Screen
 
 namespace FechaHora {
